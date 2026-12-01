@@ -355,6 +355,7 @@ exposes:
 | Azahar | 3DS (`3ds`) | **MainUI build: slots 0-9** (Azahar's 1-10); official: hotkeys F1 / F2 |
 | Lime3DS, Citra, AzaharPlus | 3DS (`3ds`) | Hotkeys F1 / F2 |
 | Flycast | Dreamcast, Naomi, Atomiswave | **MainUI build: slots 0-9**; official: hotkeys F1 / F2 |
+| [Joey64](https://github.com/JoeysRetroHandhelds/Joey64) (N64 made for handhelds; the N64 and 64DD default when installed) | N64, 64DD (`n64`, `n64dd`; 64DD disks need its IPL BIOS, set once in Joey64) | Through its own pause menu (Back) |
 | Mupen64Plus AE / M64Plus FZ | N64 (`n64`) | **MainUI build (of AE): slots 0-9**; FZ / official AE: hotkeys F1 / F2 |
 | MAME4droid | arcade | **MainUI build: positions 0-9** (MAME's own save positions; some drivers can't save); official: through its own menu |
 | Dolphin MMJR, Citra MMJ, Redream, Yaba Sanshiro 2 | | Through the emulator's own menu |

@@ -256,6 +256,14 @@
       "ingame": { "menu": "back", "states": "hotkey", "save": "keys:KEYCODE_F1", "load": "keys:KEYCODE_F2" }
     },
     {
+      "id": "joey64", "name": "Joey64",
+      "get": { "github": "JoeysRetroHandhelds/Joey64", "note": "N64 emulator made for handhelds: picks its renderer, GPU driver and per-game fixes by itself" },
+      "components": ["com.joeysretro.joey64/com.joeysretro.joey64.MainActivity"],
+      "_note": "Its documented frontend start: VIEW with a content:// uri it is granted (no file paths, no extras). Save states only from its own pause menu (Back).",
+      "action": "android.intent.action.VIEW", "data": "%ROMPROVIDER%",
+      "ingame": { "menu": "back", "states": "menu" }
+    },
+    {
       "id": "mame4droid", "name": "MAME4droid",
       "get": { "mainui": "MainUI-Android/MAME4droid-Current-mainui", "github": "seleuco/MAME4droid-Current", "play": "com.seleuco.mame4d2024" },
       "components": ["com.seleuco.mame4d2024.mainui/com.seleuco.mame4droid.MAME4droid", "com.seleuco.mame4d2024/com.seleuco.mame4droid.MAME4droid", "com.seleuco.mame4droid/.MAME4droid"],

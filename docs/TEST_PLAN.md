@@ -126,6 +126,13 @@ This was changed recently: the game is parked while the device sleeps, to stop t
   - Get cores for my games.
   - Each core's games should then start.
   - Pick another core for a game (game options, SELECT), and use "Default".
+- Joey64 (new; never run here, it is ARM only and the cloud emulator is x86):
+  - Install it from the App Store (Emulators). It should be the N64 and 64DD default.
+  - An N64 game should open straight into play.
+  - Its saves should be named after the ROM, the same as in Joey64's own library.
+  - Save / Load (menu) and Native Menu should open Joey64's pause menu.
+  - Exit and the Game Switcher should come back to MainUI.
+  - A 64DD disk should start once Joey64 has the IPL BIOS (Settings › Library › BIOS).
 - The first launch of an emulator that still shows its first-run screens should be reported
   clearly, not hang MainUI.
 

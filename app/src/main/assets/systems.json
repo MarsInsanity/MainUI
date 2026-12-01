@@ -1590,6 +1590,7 @@
     "v64"
    ],
    "emulators": [
+    "sa:joey64",
     "sa:m64plusfz",
     "ra:parallel_n64",
     "ra:mupen64plus_next_gles3",
@@ -1615,6 +1616,7 @@
     "z64"
    ],
    "emulators": [
+    "sa:joey64",
     "ra:parallel_n64"
    ],
    "screenscraper": 122,

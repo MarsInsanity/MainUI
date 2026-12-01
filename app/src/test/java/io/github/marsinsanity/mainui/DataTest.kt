@@ -1776,6 +1776,31 @@ class MainUIBuildsTest {
     }
 }
 
+/** Joey64's start for frontends, as its README gives it: VIEW of a content uri it is granted, no extras. */
+class Joey64RecipeTest {
+    private fun file(p: String) = listOf(p, "app/$p").map(::File).first { it.isFile }
+
+    @Test fun joey64StartsAsItsReadmeSaysAndLeadsTheN64Lists() {
+        val sa = org.json.JSONObject(file("src/main/assets/emulators.json").readText()).getJSONArray("standalone")
+        val ids = (0 until sa.length()).map { sa.getJSONObject(it).getString("id") }.toSet()
+        val j = (0 until sa.length()).map { sa.getJSONObject(it) }.single { it.getString("id") == "joey64" }
+        assertEquals("com.joeysretro.joey64/com.joeysretro.joey64.MainActivity", j.getJSONArray("components").getString(0))
+        assertEquals("android.intent.action.VIEW", j.getString("action"))
+        // MainUI's own provider link, which it grants (Joey64 opens no file paths).
+        assertEquals("%ROMPROVIDER%", j.getString("data"))
+        assertFalse(j.has("extras"))
+        assertEquals("JoeysRetroHandhelds/Joey64", j.getJSONObject("get").getString("github"))
+        assertEquals("menu", j.getJSONObject("ingame").getString("states"))
+        val sys = org.json.JSONObject(file("src/main/assets/systems.json").readText()).getJSONArray("systems")
+        val lists = (0 until sys.length()).map { sys.getJSONObject(it) }.associate { s ->
+            s.getString("id") to s.getJSONArray("emulators").let { a -> (0 until a.length()).map { a.getString(it) } }
+        }
+        for (id in listOf("n64", "n64dd")) assertEquals(id, "sa:joey64", lists.getValue(id).first())
+        // Every standalone a system names has a recipe.
+        for ((id, refs) in lists) for (r in refs.filter { it.startsWith("sa:") }) assertTrue("$id: $r", r.removePrefix("sa:") in ids)
+    }
+}
+
 /** Round 5: big libraries (a DAT parsed as it is read, only what the lists use kept). */
 class BigLibraryTest {
     @org.junit.Before fun parser() { GameListXml.newParser = { org.kxml2.io.KXmlParser() } }
