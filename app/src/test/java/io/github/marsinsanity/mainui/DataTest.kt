@@ -1791,6 +1791,8 @@ class Joey64RecipeTest {
         // MainUI's own provider link, which it grants (Joey64 opens no file paths).
         assertEquals("%ROMPROVIDER%", j.getString("data"))
         assertFalse(j.has("extras"))
+        // Only its MainUI build, whose games MainUI resumes, skips Joey64's Continue on Play (any LOAD_STATE does).
+        assertEquals("none", j.getJSONObject("mainuiExtras").getString("com.joeysretro.joey64.LOAD_STATE"))
         assertEquals("JoeysRetroHandhelds/Joey64", j.getJSONObject("get").getString("github"))
         assertEquals("menu", j.getJSONObject("ingame").getString("states"))
         val sys = org.json.JSONObject(file("src/main/assets/systems.json").readText()).getJSONArray("systems")

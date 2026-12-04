@@ -74,6 +74,12 @@ data class EmuDef(
      * app pauses itself, instead of the app's own processes. null = freeze the app.
      */
     val freezeOnly: List<String>? = null,
+    /**
+     * "mainuiExtras": extras sent only to a build with the State API (its MainUI build), on top of [extras].
+     * MainUI resumes those games itself, so these turn off the emulator's own resume question (Joey64's
+     * Continue on Play), which the official app keeps.
+     */
+    val mainuiExtras: Map<String, String> = emptyMap(),
 ) {
     val packages: List<String> get() = components.map { it.first }.distinct()
 }
@@ -196,8 +202,10 @@ class EmulatorManager(
     }
 
     private fun parseDef(id: String, o: JSONObject): EmuDef {
-        val extras = LinkedHashMap<String, String>()
-        o.optJSONObject("extras")?.let { e -> e.keys().forEach { k -> extras[k] = e.getString(k) } }
+        fun extrasOf(key: String) = LinkedHashMap<String, String>().also { m ->
+            o.optJSONObject(key)?.let { e -> e.keys().forEach { k -> m[k] = e.getString(k) } }
+        }
+        val extras = extrasOf("extras")
         val ingame = o.optJSONObject("ingame")
         val components = ArrayList<Pair<String, String?>>()
         o.optJSONArray("components")?.strings()?.forEach { c ->
@@ -231,6 +239,7 @@ class EmulatorManager(
             loadDelayMs = ingame?.optLong("loadDelay", 0L) ?: 0L,
             freezeOnly = ingame?.optJSONArray("freeze")?.strings()?.filter { it.isNotBlank() }?.takeIf { it.isNotEmpty() },
             slots = (ingame?.optInt("slots", 10) ?: 10).coerceIn(1, 100),
+            mainuiExtras = extrasOf("mainuiExtras"),
         )
     }
 
@@ -632,7 +641,8 @@ class EmulatorManager(
             if (uri.scheme == "content" && (uri == providerUri(rom) || uri == romDocUri(rom)))
                 intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
         }
-        for ((k, v) in def.extras) {
+        val apiExtras = if (def.mainuiExtras.isNotEmpty() && StateApi.version(pkg) > 0) def.mainuiExtras else emptyMap()
+        for ((k, v) in def.extras + apiExtras) {
             when {
                 v.startsWith("bool:") -> intent.putExtra(k, v.removePrefix("bool:").toBoolean())
                 v.startsWith("int:") -> intent.putExtra(k, v.removePrefix("int:").toIntOrNull() ?: 0)

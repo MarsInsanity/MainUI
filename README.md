@@ -392,7 +392,8 @@ app otherwise; any app whose manifest declares the State API is treated the same
 offers **Install the MainUI build** first for these emulators (from the fork's GitHub releases), and
 Emulator updates keeps it up to date from there; their own in-app updaters are switched off.
 Joey64's MainUI build gets box art from Joey64's own covers only: its ScreenScraper login is the
-official app's own and isn't in the fork's builds.
+official app's own and isn't in the fork's builds. MainUI starts it without Joey64's own *Continue on
+Play* question (*Pick where to start*), since MainUI resumes the game itself; the official app still asks.
 
 How the forks are kept up to date: each is upstream plus a few patch commits. Every night at 00:00
 PST its CI merges upstream and builds a *nightly* (pre-release); when upstream publishes a release, CI
