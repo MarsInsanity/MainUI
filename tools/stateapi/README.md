@@ -58,6 +58,7 @@ hakuX) carry it; MainUI's side is `app/src/main/java/.../emu/StateApi.kt`.
 | mupen64plus-ae-mainui | mupen64plus-ae/mupen64plus-ae | `MainUIStates.java` in the emulation process (the core's slots, its save / load complete callback) | MainUI/resume.st |
 | SeedlessDS-mainui | SapphireRhodonite/SeedlessDS | in `EmulatorActivity` (the core's slots, written by the emulation thread) | slot 99 |
 | MAME4droid-Current-mainui | seleuco/MAME4droid-Current | `Mame4droidStates.java` (MAME's save / load key, then the position key); CI takes the MAME core from upstream's release APK | position "m" |
+| Joey64-MainUI | JoeysRetroHandhelds/Joey64 | `Joey64States.kt` (MainUI's 0-9 are Joey64's Slots 1-10, on Joey64's state thread; none in a netplay room, no loads in Hardcore); CI takes the native parts upstream doesn't commit (core, librashader, vosk, Vulkan drivers) from upstream's release APK, or builds the core `core-version.txt` names from joey64-core | `files/mainui/<save name>.state` |
 
 Not patched: RetroArch (its official Android builds already have network commands, which MainUI
 uses), RPCSX (its emulator core is a separate library the app downloads; it has no state calls).

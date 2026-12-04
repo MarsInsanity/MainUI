@@ -1758,7 +1758,7 @@ class MainUIBuildsTest {
             // The official app it is built from is listed too.
             assertTrue(comps[0], comps.drop(1).any { it.substringBefore('/') == pkg.removeSuffix(".mainui") })
         }
-        assertEquals(11, seen)
+        assertEquals(12, seen)
         val melon = (0 until sa.length()).map { sa.getJSONObject(it) }.first { it.getString("id") == "melonds" }
         assertEquals(9, melon.getJSONObject("ingame").getInt("slots"))
     }
@@ -1784,7 +1784,9 @@ class Joey64RecipeTest {
         val sa = org.json.JSONObject(file("src/main/assets/emulators.json").readText()).getJSONArray("standalone")
         val ids = (0 until sa.length()).map { sa.getJSONObject(it).getString("id") }.toSet()
         val j = (0 until sa.length()).map { sa.getJSONObject(it) }.single { it.getString("id") == "joey64" }
-        assertEquals("com.joeysretro.joey64/com.joeysretro.joey64.MainActivity", j.getJSONArray("components").getString(0))
+        assertEquals("com.joeysretro.joey64.mainui/com.joeysretro.joey64.MainActivity", j.getJSONArray("components").getString(0))
+        assertEquals("com.joeysretro.joey64/com.joeysretro.joey64.MainActivity", j.getJSONArray("components").getString(1))
+        assertEquals("MainUI-Android/Joey64-MainUI", j.getJSONObject("get").getString("mainui"))
         assertEquals("android.intent.action.VIEW", j.getString("action"))
         // MainUI's own provider link, which it grants (Joey64 opens no file paths).
         assertEquals("%ROMPROVIDER%", j.getString("data"))

@@ -257,9 +257,9 @@
     },
     {
       "id": "joey64", "name": "Joey64",
-      "get": { "github": "JoeysRetroHandhelds/Joey64", "note": "N64 emulator made for handhelds: picks its renderer, GPU driver and per-game fixes by itself" },
-      "components": ["com.joeysretro.joey64/com.joeysretro.joey64.MainActivity"],
-      "_note": "Its documented frontend start: VIEW with a content:// uri it is granted (no file paths, no extras). Save states only from its own pause menu (Back).",
+      "get": { "mainui": "MainUI-Android/Joey64-MainUI", "github": "JoeysRetroHandhelds/Joey64", "note": "N64 emulator made for handhelds: picks its renderer, GPU driver and per-game fixes by itself" },
+      "components": ["com.joeysretro.joey64.mainui/com.joeysretro.joey64.MainActivity", "com.joeysretro.joey64/com.joeysretro.joey64.MainActivity"],
+      "_note": "Its documented frontend start: VIEW with a content:// uri it is granted (no file paths, no extras). The official app saves states only from its own pause menu (Back); the MainUI build has the State API (slots 0-9 are its Slots 1-10).",
       "action": "android.intent.action.VIEW", "data": "%ROMPROVIDER%",
       "ingame": { "menu": "back", "states": "menu" }
     },

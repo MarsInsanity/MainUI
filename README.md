@@ -355,7 +355,7 @@ exposes:
 | Azahar | 3DS (`3ds`) | **MainUI build: slots 0-9** (Azahar's 1-10); official: hotkeys F1 / F2 |
 | Lime3DS, Citra, AzaharPlus | 3DS (`3ds`) | Hotkeys F1 / F2 |
 | Flycast | Dreamcast, Naomi, Atomiswave | **MainUI build: slots 0-9**; official: hotkeys F1 / F2 |
-| [Joey64](https://github.com/JoeysRetroHandhelds/Joey64) (N64 made for handhelds; the N64 and 64DD default when installed) | N64, 64DD (`n64`, `n64dd`; 64DD disks need its IPL BIOS, set once in Joey64) | Through its own pause menu (Back) |
+| [Joey64](https://github.com/JoeysRetroHandhelds/Joey64) (N64 made for handhelds; the N64 and 64DD default when installed) | N64, 64DD (`n64`, `n64dd`; 64DD disks need its IPL BIOS, set once in Joey64) | **MainUI build: slots 0-9** (Joey64's Slots 1-10; none in a netplay room, no loads in Hardcore); official: through its own pause menu (Back) |
 | Mupen64Plus AE / M64Plus FZ | N64 (`n64`) | **MainUI build (of AE): slots 0-9**; FZ / official AE: hotkeys F1 / F2 |
 | MAME4droid | arcade | **MainUI build: positions 0-9** (MAME's own save positions; some drivers can't save); official: through its own menu |
 | Dolphin MMJR, Citra MMJ, Redream, Yaba Sanshiro 2 | | Through the emulator's own menu |
@@ -364,8 +364,8 @@ exposes:
 
 ### MainUI builds (the MainUI State API)
 
-Dolphin, melonDS, Flycast, ARMSX2, ARMSX3, hakuX, PPSSPP, Azahar, Mupen64Plus AE, SeedlessDS and
-MAME4droid also come as **MainUI builds**:
+Dolphin, melonDS, Flycast, ARMSX2, ARMSX3, hakuX, PPSSPP, Azahar, Mupen64Plus AE, SeedlessDS,
+MAME4droid and Joey64 also come as **MainUI builds**:
 [MainUI-Android](https://github.com/MainUI-Android)'s forks of them, "Dolphin (MainUI)" and so on,
 package `<official>.mainui`, installed beside the official app. They take MainUI's save / load
 commands directly (the **MainUI State API**, `tools/stateapi`), so for them:
@@ -391,6 +391,8 @@ MainUI uses the MainUI build when it is installed (it is listed first in each re
 app otherwise; any app whose manifest declares the State API is treated the same way. The App Store
 offers **Install the MainUI build** first for these emulators (from the fork's GitHub releases), and
 Emulator updates keeps it up to date from there; their own in-app updaters are switched off.
+Joey64's MainUI build gets box art from Joey64's own covers only: its ScreenScraper login is the
+official app's own and isn't in the fork's builds.
 
 How the forks are kept up to date: each is upstream plus a few patch commits. Every night at 00:00
 PST its CI merges upstream and builds a *nightly* (pre-release); when upstream publishes a release, CI
@@ -580,7 +582,7 @@ Apps > App Store > **Emulators** (also Settings > Emulators & cores > *Get emula
 and the prompt when a game's emulator is missing). For each emulator, in order:
 
 0. **MainUI build** (Dolphin, melonDS, Flycast, ARMSX2, ARMSX3, hakuX, PPSSPP, Azahar, Mupen64Plus AE,
-   SeedlessDS, MAME4droid): *Install the MainUI build*, the
+   SeedlessDS, MAME4droid, Joey64): *Install the MainUI build*, the
    latest release of MainUI-Android's fork (see *MainUI builds* above). The official sources follow.
 1. **F-Droid compatible repository**: if any enabled repository has the package (found by package
    name in the signed index; F-Droid itself has RetroArch, PPSSPP, Dolphin, Mupen64Plus AE, Lemuroid).
