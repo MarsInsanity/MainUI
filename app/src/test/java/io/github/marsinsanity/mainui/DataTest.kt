@@ -1755,10 +1755,12 @@ class MainUIBuildsTest {
             val (pkg, cls) = comps[0].split('/')
             // applicationIdSuffix keeps the classes' names: never relative to the .mainui package.
             assertFalse(comps[0], cls.startsWith("."))
-            // The official app it is built from is listed too.
-            assertTrue(comps[0], comps.drop(1).any { it.substringBefore('/') == pkg.removeSuffix(".mainui") })
+            // The official app it is built from is listed too (as noLaunch when it can't be handed a game).
+            val noLaunch = e.optJSONArray("noLaunch")?.let { a -> (0 until a.length()).map { a.getString(it) } }.orEmpty()
+            assertTrue(comps[0], comps.drop(1).any { it.substringBefore('/') == pkg.removeSuffix(".mainui") } ||
+                pkg.removeSuffix(".mainui") in noLaunch)
         }
-        assertEquals(12, seen)
+        assertEquals(21, seen)
         val melon = (0 until sa.length()).map { sa.getJSONObject(it) }.first { it.getString("id") == "melonds" }
         assertEquals(9, melon.getJSONObject("ingame").getInt("slots"))
     }
@@ -1803,6 +1805,69 @@ class Joey64RecipeTest {
         // Every standalone a system names has a recipe.
         for ((id, refs) in lists) for (r in refs.filter { it.startsWith("sa:") }) assertTrue("$id: $r", r.removePrefix("sa:") in ids)
     }
+}
+
+/** ARMSX1 and the Arqulation emulators: started through their MainUI builds, last in their systems' lists. */
+class Armsx1AndArqRecipesTest {
+    private fun file(p: String) = listOf(p, "app/$p").map(::File).first { it.isFile }
+    private val sa by lazy { org.json.JSONObject(file("src/main/assets/emulators.json").readText()).getJSONArray("standalone") }
+    private fun recipe(id: String) = (0 until sa.length()).map { sa.getJSONObject(it) }.single { it.getString("id") == id }
+    private fun org.json.JSONArray.list() = (0 until length()).map { getString(it) }
+    private val lists by lazy {
+        val sys = org.json.JSONObject(file("src/main/assets/systems.json").readText()).getJSONArray("systems")
+        (0 until sys.length()).map { sys.getJSONObject(it) }.associate { it.getString("id") to it.getJSONArray("emulators").list() }
+    }
+
+    @Test fun armsx1StartsAsArmsx2AndComesAfterThePs1Defaults() {
+        val a = recipe("armsx1")
+        assertEquals(listOf("com.nanodata.armsx.mainui/com.armsx2.BootSplashActivity", "com.nanodata.armsx/com.armsx2.BootSplashActivity"),
+            a.getJSONArray("components").list())
+        // The splash hands action, extras and grants on to Main, which reads the uri extra.
+        assertEquals("android.intent.action.MAIN", a.getString("action"))
+        assertEquals("%ROMSAF%", a.getJSONObject("extras").getString("uri"))
+        assertFalse(a.has("data"))
+        assertEquals("MainUI-Android/ARMSX1-mainui", a.getJSONObject("get").getString("mainui"))
+        assertEquals("ARMSX2/ARMSX1", a.getJSONObject("get").getString("github"))
+        assertEquals("menu", a.getJSONObject("ingame").getString("states"))
+        assertEquals(listOf("ra:pcsx_rearmed", "ra:swanstation", "sa:duckstation", "sa:armsx1"), lists.getValue("psx").take(4))
+    }
+
+    @Test fun arqEmulatorsStartOnlyTheirMainUIBuildAndEndTheirSystemsLists() {
+        val systems = mapOf(
+            "NES" to listOf("nes", "fds"),
+            "ATR" to listOf("atari2600", "atari5200", "atari7800", "atarilynx", "atari800", "atarixegs"),
+            "GEN" to listOf("megadrive", "segacd", "sega32x", "mastersystem", "gamegear", "sg-1000"),
+            "SAT" to listOf("saturn"),
+            "SNES" to listOf("snes", "satellaview", "sufami", "sgb"),
+            "PSX" to listOf("psx"),
+            "N64" to listOf("n64", "n64dd"),
+            "GBA" to listOf("gb", "gbc", "gba", "megaduck"),
+        )
+        for ((x, ids) in systems) {
+            val name = "arq$x"
+            val id = name.lowercase()
+            val r = recipe(id)
+            assertEquals(name, r.getString("name"))
+            val app = "org.arq_${x.lowercase()}.app"
+            assertEquals(listOf("$app.mainui/io.github.mainui.stateapi.ArqLaunch"), r.getJSONArray("components").list())
+            // The official app takes no game from another app: recognised, never started.
+            assertEquals(listOf(app), r.getJSONArray("noLaunch").list())
+            assertEquals("MainUI-Android/$name-mainui", r.getJSONObject("get").getString("mainui"))
+            assertFalse(id, r.getJSONObject("get").has("github"))
+            assertEquals("%ROM%", r.getJSONObject("extras").getString("ROM"))
+            assertEquals(listOf("NEW_TASK"), r.getJSONArray("flags").list())
+            assertEquals("back", r.getJSONObject("ingame").getString("menu"))
+            // Its fork's release asset, also when the only release is the nightly.
+            assertTrue(es().scoreApk("${id}-mainui.apk", "arm64-v8a", 34, true) > -50)
+            for (s in ids) {
+                assertEquals(s, "sa:$id", lists.getValue(s).last())
+                assertFalse(s, lists.getValue(s).first() == "sa:$id")
+            }
+        }
+        assertTrue(es().scoreApk("armsx1-mainui.apk", "arm64-v8a", 34, true) > -50)
+    }
+
+    private fun es() = io.github.marsinsanity.mainui.store.EmulatorStore
 }
 
 /** Round 5: big libraries (a DAT parsed as it is read, only what the lists use kept). */

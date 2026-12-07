@@ -3,7 +3,9 @@
 Lets MainUI save and load states in an Android emulator directly, with broadcasts, instead of
 pressing hotkeys with root. The emulators' MainUI builds
 ([MainUI-Android](https://github.com/MainUI-Android): Dolphin, melonDS, Flycast, ARMSX2, ARMSX3,
-hakuX) carry it; MainUI's side is `app/src/main/java/.../emu/StateApi.kt`.
+hakuX, PPSSPP, Azahar, Mupen64Plus AE, SeedlessDS, MAME4droid, Joey64, ARMSX1 and Arqulation's arqNES,
+arqATR, arqGEN, arqSAT, arqSNES, arqPSX, arqN64 and arqGBA) carry it; MainUI's side is
+`app/src/main/java/.../emu/StateApi.kt`.
 
 ## Protocol (version 2)
 
@@ -59,6 +61,8 @@ hakuX) carry it; MainUI's side is `app/src/main/java/.../emu/StateApi.kt`.
 | SeedlessDS-mainui | SapphireRhodonite/SeedlessDS | in `EmulatorActivity` (the core's slots, written by the emulation thread) | slot 99 |
 | MAME4droid-Current-mainui | seleuco/MAME4droid-Current | `Mame4droidStates.java` (MAME's save / load key, then the position key); CI takes the MAME core from upstream's release APK | position "m" |
 | Joey64-MainUI | JoeysRetroHandhelds/Joey64 | `Joey64States.kt` (MainUI's 0-9 are Joey64's Slots 1-10, on Joey64's state thread; none in a netplay room, no loads in Hardcore); CI takes the native parts upstream doesn't commit (core, librashader, vosk, Vulkan drivers) from upstream's release APK, or builds the core `core-version.txt` names from joey64-core | `files/mainui/<save name>.state` |
+| ARMSX1-mainui | ARMSX2/ARMSX1 | `Armsx1States.kt` (MainUI's 0-9 are PSX Lab's slots 0-9, the picker's Slot 1-10, through the picker's calls on its emulation thread; ARMSX1's own pause is kept through a save or load) | slot 99 |
+| arqNES-mainui, arqATR-mainui, arqGEN-mainui, arqSAT-mainui, arqSNES-mainui, arqPSX-mainui, arqN64-mainui, arqGBA-mainui | Arqulation/arqNES ... Arqulation/arqGBA | `mainui/`, the same in each: `ArqStates.java` and `mainui.c` (the app's slots 0-9, on its thread between passes of its main loop), `ArqLaunch` (starts a game: the app's own activities take none) and `arqulators.patch`, which CI applies to the app (Arqulation/Arqulators, a submodule kept as upstream's) | `<game>.state.mainui` beside the slots |
 
 Not patched: RetroArch (its official Android builds already have network commands, which MainUI
 uses), RPCSX (its emulator core is a separate library the app downloads; it has no state calls).

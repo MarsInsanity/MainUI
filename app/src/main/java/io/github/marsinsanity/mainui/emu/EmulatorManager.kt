@@ -80,6 +80,11 @@ data class EmuDef(
      * Continue on Play), which the official app keeps.
      */
     val mainuiExtras: Map<String, String> = emptyMap(),
+    /**
+     * "noLaunch": packages of the emulator MainUI can't start a game in (the Arqulation apps' official
+     * builds take none from other apps). They are recognised as the emulator, never launched.
+     */
+    val noLaunch: List<String> = emptyList(),
 ) {
     val packages: List<String> get() = components.map { it.first }.distinct()
 }
@@ -240,6 +245,7 @@ class EmulatorManager(
             freezeOnly = ingame?.optJSONArray("freeze")?.strings()?.filter { it.isNotBlank() }?.takeIf { it.isNotEmpty() },
             slots = (ingame?.optInt("slots", 10) ?: 10).coerceIn(1, 100),
             mainuiExtras = extrasOf("mainuiExtras"),
+            noLaunch = o.optJSONArray("noLaunch")?.strings().orEmpty(),
         )
     }
 
@@ -306,7 +312,8 @@ class EmulatorManager(
         }.getOrDefault(emptyList())
         // Packages a recipe names are that recipe's: never "another build" of a different one
         // (Citra MMJ's org.citra.emu, labelled "Citra", is not the Citra recipe's).
-        val listed = HashSet<String>().apply { standalone.values.forEach { d -> d.components.forEach { add(it.first) } }; addAll(retroarch.packages) }
+        // (A noLaunch package too: named like its recipe, it would otherwise be taken for another build.)
+        val listed = HashSet<String>().apply { standalone.values.forEach { d -> d.components.forEach { add(it.first) }; addAll(d.noLaunch) }; addAll(retroarch.packages) }
         // First recipe component whose package is installed and whose activity exists.
         val exact = standalone.mapValues { (_, d) -> d.components.firstOrNull { (pkg, act) -> installed(pkg) && (act == null || hasActivity(pkg, act)) } }
         // The installed packages each recipe's own activities are in.
@@ -438,7 +445,7 @@ class EmulatorManager(
      * sorted into the Android games.
      */
     fun isEmulatorPackage(pkg: String, label: String? = null): Boolean {
-        if (pkg in retroarch.packages || pkg in variantPkgs || standalone.values.any { pkg in it.packages }) return true
+        if (pkg in retroarch.packages || pkg in variantPkgs || standalone.values.any { pkg in it.packages || pkg in it.noLaunch }) return true
         val l = label ?: runCatching { ctx.packageManager.let { pm -> pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString() } }.getOrNull()
         return standalone.values.any { variantOf(it, pkg, l) } || variantOf(retroarch, pkg, l)
     }

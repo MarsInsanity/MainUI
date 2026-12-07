@@ -22,7 +22,9 @@
     "get.mainui: 'owner/repo' of its MainUI build (MainUI-Android's fork with the MainUI State API, package <official>.mainui,",
     "listed first in components so it is used when installed): MainUI saves and loads its states itself (slots, no root,",
     "auto load once the game runs). ingame.slots: how many slots that build has (10 by default). mainuiExtras: extras sent",
-    "only to a build with the State API, on top of extras (to turn off the emulator's own resume, which MainUI does instead)."
+    "only to a build with the State API, on top of extras (to turn off the emulator's own resume, which MainUI does instead).",
+    "noLaunch: packages of the emulator MainUI can't start a game in (an official app that takes none from other apps):",
+    "recognised as the emulator, never launched or taken for another build, so its MainUI build is offered instead."
   ],
   "retroarch": {
     "get": { "buildbot": "true", "page": "https://www.retroarch.com/?page=platforms" },
@@ -125,6 +127,14 @@
       "extras": { "resumeState": "bool:false", "bootPath": "%ROMSAF%" },
       "flags": ["NEW_TASK", "CLEAR_TASK", "CLEAR_TOP"],
       "ingame": { "menu": "back", "states": "hotkey", "save": "keys:KEYCODE_F2", "load": "keys:KEYCODE_F1" }
+    },
+    {
+      "id": "armsx1", "name": "ARMSX1",
+      "get": { "mainui": "MainUI-Android/ARMSX1-mainui", "github": "ARMSX2/ARMSX1", "note": "PS1 emulator from the ARMSX2 project" },
+      "components": ["com.nanodata.armsx.mainui/com.armsx2.BootSplashActivity", "com.nanodata.armsx/com.armsx2.BootSplashActivity"],
+      "_note": "Started as ARMSX2 is: its splash (MAIN matches its launcher filter) hands the action, data, extras and grants on to Main, which takes the game from the uri extra. Its game folders are SAF trees, hence %ROMSAF%. The official app saves states from its own menu (Back; its Quick Save / Load hotkeys start unbound); the MainUI build has the State API (slots 0-9 are PSX Lab's slots 0-9, the picker's Slot 1-10).",
+      "action": "android.intent.action.MAIN", "extras": { "uri": "%ROMSAF%" }, "flags": ["NEW_TASK", "CLEAR_TOP"],
+      "ingame": { "menu": "back", "states": "menu" }
     },
     {
       "id": "drastic", "name": "DraStic",
@@ -297,6 +307,86 @@
       "components": ["org.kenjinx.android/.MainActivity"],
       "action": "org.kenjinx.android.LAUNCH_GAME", "extras": { "bootPath": "%ROMSAF%" }, "flags": ["NEW_TASK"],
       "ingame": { "menu": "back", "states": "none" }
+    },
+    {
+      "id": "arqnes", "name": "arqNES",
+      "get": { "mainui": "MainUI-Android/arqNES-mainui", "page": "https://github.com/Arqulation/arqNES",
+               "note": "MainUI starts games only in its MainUI build: the official arqNES takes none from other apps" },
+      "components": ["org.arq_nes.app.mainui/io.github.mainui.stateapi.ArqLaunch"],
+      "noLaunch": ["org.arq_nes.app"],
+      "_note": "ArqLaunch (MainUI build only; no window, no intent filter) takes the game's path as extra ROM and starts the app as its icon does (it needs All files access). Back opens the app's menu. MainUI's slots 0-9 are the app's; its resume state is <game>.state.mainui beside them.",
+      "extras": { "ROM": "%ROM%" }, "flags": ["NEW_TASK"],
+      "ingame": { "menu": "back", "states": "menu" }
+    },
+    {
+      "id": "arqatr", "name": "arqATR",
+      "get": { "mainui": "MainUI-Android/arqATR-mainui", "page": "https://github.com/Arqulation/arqATR",
+               "note": "MainUI starts games only in its MainUI build: the official arqATR takes none from other apps" },
+      "components": ["org.arq_atr.app.mainui/io.github.mainui.stateapi.ArqLaunch"],
+      "noLaunch": ["org.arq_atr.app"],
+      "_note": "ArqLaunch (MainUI build only; no window, no intent filter) takes the game's path as extra ROM and starts the app as its icon does (it needs All files access). Back opens the app's menu. MainUI's slots 0-9 are the app's; its resume state is <game>.state.mainui beside them.",
+      "extras": { "ROM": "%ROM%" }, "flags": ["NEW_TASK"],
+      "ingame": { "menu": "back", "states": "menu" }
+    },
+    {
+      "id": "arqgen", "name": "arqGEN",
+      "get": { "mainui": "MainUI-Android/arqGEN-mainui", "page": "https://github.com/Arqulation/arqGEN",
+               "note": "MainUI starts games only in its MainUI build: the official arqGEN takes none from other apps" },
+      "components": ["org.arq_gen.app.mainui/io.github.mainui.stateapi.ArqLaunch"],
+      "noLaunch": ["org.arq_gen.app"],
+      "_note": "ArqLaunch (MainUI build only; no window, no intent filter) takes the game's path as extra ROM and starts the app as its icon does (it needs All files access). Back opens the app's menu. MainUI's slots 0-9 are the app's; its resume state is <game>.state.mainui beside them.",
+      "extras": { "ROM": "%ROM%" }, "flags": ["NEW_TASK"],
+      "ingame": { "menu": "back", "states": "menu" }
+    },
+    {
+      "id": "arqsat", "name": "arqSAT",
+      "get": { "mainui": "MainUI-Android/arqSAT-mainui", "page": "https://github.com/Arqulation/arqSAT",
+               "note": "MainUI starts games only in its MainUI build: the official arqSAT takes none from other apps" },
+      "components": ["org.arq_sat.app.mainui/io.github.mainui.stateapi.ArqLaunch"],
+      "noLaunch": ["org.arq_sat.app"],
+      "_note": "ArqLaunch (MainUI build only; no window, no intent filter) takes the game's path as extra ROM and starts the app as its icon does (it needs All files access). Back opens the app's menu. MainUI's slots 0-9 are the app's; its resume state is <game>.state.mainui beside them.",
+      "extras": { "ROM": "%ROM%" }, "flags": ["NEW_TASK"],
+      "ingame": { "menu": "back", "states": "menu" }
+    },
+    {
+      "id": "arqsnes", "name": "arqSNES",
+      "get": { "mainui": "MainUI-Android/arqSNES-mainui", "page": "https://github.com/Arqulation/arqSNES",
+               "note": "MainUI starts games only in its MainUI build: the official arqSNES takes none from other apps" },
+      "components": ["org.arq_snes.app.mainui/io.github.mainui.stateapi.ArqLaunch"],
+      "noLaunch": ["org.arq_snes.app"],
+      "_note": "ArqLaunch (MainUI build only; no window, no intent filter) takes the game's path as extra ROM and starts the app as its icon does (it needs All files access). Back opens the app's menu. MainUI's slots 0-9 are the app's; its resume state is <game>.state.mainui beside them.",
+      "extras": { "ROM": "%ROM%" }, "flags": ["NEW_TASK"],
+      "ingame": { "menu": "back", "states": "menu" }
+    },
+    {
+      "id": "arqpsx", "name": "arqPSX",
+      "get": { "mainui": "MainUI-Android/arqPSX-mainui", "page": "https://github.com/Arqulation/arqPSX",
+               "note": "MainUI starts games only in its MainUI build: the official arqPSX takes none from other apps" },
+      "components": ["org.arq_psx.app.mainui/io.github.mainui.stateapi.ArqLaunch"],
+      "noLaunch": ["org.arq_psx.app"],
+      "_note": "ArqLaunch (MainUI build only; no window, no intent filter) takes the game's path as extra ROM and starts the app as its icon does (it needs All files access). Back opens the app's menu. MainUI's slots 0-9 are the app's; its resume state is <game>.state.mainui beside them.",
+      "extras": { "ROM": "%ROM%" }, "flags": ["NEW_TASK"],
+      "ingame": { "menu": "back", "states": "menu" }
+    },
+    {
+      "id": "arqn64", "name": "arqN64",
+      "get": { "mainui": "MainUI-Android/arqN64-mainui", "page": "https://github.com/Arqulation/arqN64",
+               "note": "MainUI starts games only in its MainUI build: the official arqN64 takes none from other apps" },
+      "components": ["org.arq_n64.app.mainui/io.github.mainui.stateapi.ArqLaunch"],
+      "noLaunch": ["org.arq_n64.app"],
+      "_note": "ArqLaunch (MainUI build only; no window, no intent filter) takes the game's path as extra ROM and starts the app as its icon does (it needs All files access). Back opens the app's menu. MainUI's slots 0-9 are the app's; its resume state is <game>.state.mainui beside them.",
+      "extras": { "ROM": "%ROM%" }, "flags": ["NEW_TASK"],
+      "ingame": { "menu": "back", "states": "menu" }
+    },
+    {
+      "id": "arqgba", "name": "arqGBA",
+      "get": { "mainui": "MainUI-Android/arqGBA-mainui", "page": "https://github.com/Arqulation/arqGBA",
+               "note": "MainUI starts games only in its MainUI build: the official arqGBA takes none from other apps" },
+      "components": ["org.arq_gba.app.mainui/io.github.mainui.stateapi.ArqLaunch"],
+      "noLaunch": ["org.arq_gba.app"],
+      "_note": "ArqLaunch (MainUI build only; no window, no intent filter) takes the game's path as extra ROM and starts the app as its icon does (it needs All files access). Back opens the app's menu. MainUI's slots 0-9 are the app's; its resume state is <game>.state.mainui beside them.",
+      "extras": { "ROM": "%ROM%" }, "flags": ["NEW_TASK"],
+      "ingame": { "menu": "back", "states": "menu" }
     }
   ]
 }

@@ -318,7 +318,8 @@
    ],
    "emulators": [
     "ra:stella2014",
-    "ra:stella"
+    "ra:stella",
+    "sa:arqatr"
    ],
    "screenscraper": 26,
    "icons": [
@@ -340,7 +341,8 @@
    ],
    "emulators": [
     "ra:atari800",
-    "ra:a5200"
+    "ra:a5200",
+    "sa:arqatr"
    ],
    "screenscraper": 40,
    "icons": [
@@ -360,7 +362,8 @@
     "zip"
    ],
    "emulators": [
-    "ra:prosystem"
+    "ra:prosystem",
+    "sa:arqatr"
    ],
    "screenscraper": 41,
    "icons": [
@@ -382,7 +385,8 @@
     "7z"
    ],
    "emulators": [
-    "ra:atari800"
+    "ra:atari800",
+    "sa:arqatr"
    ],
    "screenscraper": 43,
    "icons": [
@@ -429,7 +433,8 @@
    ],
    "emulators": [
     "ra:handy",
-    "ra:mednafen_lynx"
+    "ra:mednafen_lynx",
+    "sa:arqatr"
    ],
    "screenscraper": 28,
    "icons": [
@@ -474,7 +479,8 @@
     "zip"
    ],
    "emulators": [
-    "ra:atari800"
+    "ra:atari800",
+    "sa:arqatr"
    ],
    "screenscraper": 43,
    "icons": [
@@ -1005,7 +1011,8 @@
    "emulators": [
     "ra:nestopia",
     "ra:fceumm",
-    "ra:armnes"
+    "ra:armnes",
+    "sa:arqnes"
    ],
    "screenscraper": 106,
    "icons": [
@@ -1050,7 +1057,8 @@
     "ra:mgba",
     "ra:tgbdual",
     "ra:DoubleCherryGB",
-    "ra:armgba"
+    "ra:armgba",
+    "sa:arqgba"
    ],
    "screenscraper": 9,
    "icons": [
@@ -1076,7 +1084,8 @@
     "ra:vbam",
     "ra:vba_next",
     "ra:gpsp",
-    "ra:armgba"
+    "ra:armgba",
+    "sa:arqgba"
    ],
    "screenscraper": 12,
    "icons": [
@@ -1102,7 +1111,8 @@
     "ra:mgba",
     "ra:tgbdual",
     "ra:DoubleCherryGB",
-    "ra:armgba"
+    "ra:armgba",
+    "sa:arqgba"
    ],
    "screenscraper": 10,
    "icons": [
@@ -1123,7 +1133,8 @@
     "7z"
    ],
    "emulators": [
-    "ra:genesis_plus_gx"
+    "ra:genesis_plus_gx",
+    "sa:arqgen"
    ],
    "screenscraper": 21,
    "icons": [
@@ -1198,7 +1209,8 @@
    "emulators": [
     "ra:genesis_plus_gx",
     "ra:genesis_plus_gx_wide",
-    "ra:picodrive"
+    "ra:picodrive",
+    "sa:arqgen"
    ],
    "screenscraper": 1,
    "icons": [
@@ -1322,7 +1334,8 @@
    ],
    "emulators": [
     "ra:genesis_plus_gx",
-    "ra:picodrive"
+    "ra:picodrive",
+    "sa:arqgen"
    ],
    "screenscraper": 2,
    "icons": [
@@ -1344,7 +1357,8 @@
    ],
    "emulators": [
     "ra:sameduck",
-    "ra:mamemess"
+    "ra:mamemess",
+    "sa:arqgba"
    ],
    "screenscraper": 90,
    "icons": [
@@ -1594,7 +1608,8 @@
     "sa:m64plusfz",
     "ra:parallel_n64",
     "ra:mupen64plus_next_gles3",
-    "ra:armn64"
+    "ra:armn64",
+    "sa:arqn64"
    ],
    "screenscraper": 14,
    "icons": [
@@ -1617,7 +1632,8 @@
    ],
    "emulators": [
     "sa:joey64",
-    "ra:parallel_n64"
+    "ra:parallel_n64",
+    "sa:arqn64"
    ],
    "screenscraper": 122,
    "icons": [
@@ -1665,7 +1681,8 @@
    "emulators": [
     "ra:nestopia",
     "ra:fceumm",
-    "ra:armnes"
+    "ra:armnes",
+    "sa:arqnes"
    ],
    "screenscraper": 3,
    "icons": [
@@ -1977,7 +1994,9 @@
    "emulators": [
     "ra:pcsx_rearmed",
     "ra:swanstation",
-    "sa:duckstation"
+    "sa:duckstation",
+    "sa:armsx1",
+    "sa:arqpsx"
    ],
    "screenscraper": 57,
    "icons": [
@@ -2154,7 +2173,8 @@
     "7z"
    ],
    "emulators": [
-    "ra:snes9x"
+    "ra:snes9x",
+    "sa:arqsnes"
    ],
    "screenscraper": 107,
    "icons": [
@@ -2196,7 +2216,8 @@
     "zip"
    ],
    "emulators": [
-    "ra:picodrive"
+    "ra:picodrive",
+    "sa:arqgen"
    ],
    "screenscraper": 19,
    "icons": [
@@ -2220,7 +2241,8 @@
    ],
    "emulators": [
     "ra:genesis_plus_gx",
-    "ra:picodrive"
+    "ra:picodrive",
+    "sa:arqgen"
    ],
    "screenscraper": 20,
    "icons": [
@@ -2278,7 +2300,8 @@
     "ra:yabause",
     "sa:yabasanshiro2",
     "ra:mednafen_saturn",
-    "ra:yabadabadoo"
+    "ra:yabadabadoo",
+    "sa:arqsat"
    ],
    "screenscraper": 22,
    "icons": [
@@ -2299,7 +2322,8 @@
     "zip"
    ],
    "emulators": [
-    "ra:genesis_plus_gx"
+    "ra:genesis_plus_gx",
+    "sa:arqgen"
    ],
    "screenscraper": 109,
    "icons": [
@@ -2387,7 +2411,8 @@
     "ra:snes9x2010",
     "ra:snes9x",
     "ra:snes9x2002",
-    "ra:snes9x2005"
+    "ra:snes9x2005",
+    "sa:arqsnes"
    ],
    "screenscraper": 108,
    "icons": [
@@ -2431,7 +2456,8 @@
     "7z"
    ],
    "emulators": [
-    "ra:mgba"
+    "ra:mgba",
+    "sa:arqsnes"
    ],
    "screenscraper": 127,
    "icons": [
@@ -2481,7 +2507,8 @@
     "ra:snes9x",
     "ra:snes9x2010",
     "ra:snes9x2002",
-    "ra:snes9x2005"
+    "ra:snes9x2005",
+    "sa:arqsnes"
    ],
    "screenscraper": 4,
    "icons": [

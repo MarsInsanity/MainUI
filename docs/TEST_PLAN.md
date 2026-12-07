@@ -133,6 +133,17 @@ This was changed recently: the game is parked while the device sleeps, to stop t
   - Save / Load (menu) and Native Menu should open Joey64's pause menu.
   - Exit and the Game Switcher should come back to MainUI.
   - A 64DD disk should start once Joey64 has the IPL BIOS (Settings › Library › BIOS).
+- ARMSX1 (new; never run here):
+  - Install its MainUI build from the App Store. PS1 should keep its default; pick ARMSX1 for a game.
+  - With ARMSX1 given the psx folder, the game should open past its intro straight into play.
+  - Save / Load slots 0-9 should match its picker's Slot 1-10; the official app's Native Menu (Back)
+    should open its pause menu.
+- arqNES, arqATR, arqGEN, arqSAT, arqSNES, arqPSX, arqN64, arqGBA (new; never run here):
+  - With only the official app installed, the App Store and a game's prompt should offer the MainUI
+    build, and the official app should not be listed among the Android games.
+  - Install a MainUI build (the nightly where the fork has no stable). Picked for a game, it should
+    start straight into play (All files access given on its first start or by MainUI with root).
+  - Save / Load slots 0-9, resume on Exit, and Native Menu (Back opens the app's menu).
 - The first launch of an emulator that still shows its first-run screens should be reported
   clearly, not hang MainUI.
 

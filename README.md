@@ -53,7 +53,7 @@ Screenshots use the bundled **MainUI** theme and placeholder roms; any OnionOS t
 | 10b | **Ports** | A **Ports** system for unofficial ports (Android builds of PC games: Doom, Quake, SM64...), tied to the rom root's `ports` folder like any other system. Put an Android app there with `SELECT` on it in Apps (or in Games > Android) > *Move to Ports*, or `SELECT` on the Ports tile > *Add an Android app...*. See [Ports](#ports). |
 | 11 | **Process manager** | The apps that are running, one row per app, with memory and CPU; the current game and apps MainUI launched come first. Only apps you open yourself are listed: System UI, Google Play services, the keyboard, the launcher, accessibility services and other parts of Android are never offered. Switch to one, force stop one, or stop everything MainUI launched (root). **Hold Back anywhere** for a compact version: a rounded panel over the app in front (which stays visible around it), with A switch, X twice to stop, Y refresh, B or a tap outside to close. |
 | 12 | **In-game menu** | Press **Home** in a game: the game is paused, then a Miyoo style menu appears over it (one press, flush with the top of the screen) with **Continue, Save / Load, Native Menu, Game Switcher, Exit Game**. Hold Home for the Game Switcher; both are configurable, also for Home inside MainUI. See [Emulators](#emulators) for what Save/Load can do per emulator. |
-| 13 | **App Store** | Controller driven client for F-Droid compatible repositories (F-Droid and IzzyOnDroid by default, add your own with `?fingerprint=`): signed index verification, search, categories, updates, install (silent with root, otherwise Android's installer). Downloads (indexes, APKs, cores, themes) use up to 6 parallel connections when the server supports ranges, an unchanged index is not downloaded again, repositories refresh at the same time, and the mirrors listed in a repository's signed index are used if the repository itself fails. Its **Emulators** section lists every emulator MainUI can launch, what it runs, and installs it from the best source: an F-Droid repository (RetroArch, PPSSPP, Dolphin...), the project's latest GitHub release (Azahar, Flycast, melonDS, MAME4droid, hakuX, Vita3K, ARMSX2, ARMSX3, RPCSX, PICO-8; when a release has builds per Android version or CPU level, the newest one this device can run), retroarch.com, or the project's own download page (DuckStation); otherwise it opens the Google Play page or website. Launching a game whose emulator is missing offers its page. |
+| 13 | **App Store** | Controller driven client for F-Droid compatible repositories (F-Droid and IzzyOnDroid by default, add your own with `?fingerprint=`): signed index verification, search, categories, updates, install (silent with root, otherwise Android's installer). Downloads (indexes, APKs, cores, themes) use up to 6 parallel connections when the server supports ranges, an unchanged index is not downloaded again, repositories refresh at the same time, and the mirrors listed in a repository's signed index are used if the repository itself fails. Its **Emulators** section lists every emulator MainUI can launch, what it runs, and installs it from the best source: an F-Droid repository (RetroArch, PPSSPP, Dolphin...), the project's latest GitHub release (Azahar, Flycast, melonDS, MAME4droid, hakuX, Vita3K, ARMSX1, ARMSX2, ARMSX3, RPCSX, PICO-8; when a release has builds per Android version or CPU level, the newest one this device can run), retroarch.com, or the project's own download page (DuckStation); otherwise it opens the Google Play page or website. Launching a game whose emulator is missing offers its page. |
 | 14 | **About** | Device, chipset, CPU, display, RAM and storage use, battery, MainUI / Android / kernel versions, root and RetroArch status. *Build number* opens Developer options (turning them on first with root). |
 | 15 | **Touch** | Tap to select / open, tap the button hints (`B BACK` etc.), drag to scroll, swipe to change page. |
 
@@ -348,6 +348,7 @@ exposes:
 | hakuX | Xbox (`xbox`) | **MainUI build: slots 0-9**; official: through hakuX's own menu |
 | PPSSPP | PSP (`psp`) | **MainUI build: slots 0-9**; official: hotkeys F2 / F4 (PPSSPP's keyboard defaults) |
 | DuckStation | PS1 (`psx`) | Hotkeys F2 / F1 (DuckStation's defaults: F1 loads, F2 saves) |
+| [ARMSX1](https://github.com/ARMSX2/ARMSX1) | PS1 (`psx`) | **MainUI build: slots 0-9** (its picker's Slot 1-10); official: through its own menu (Back) |
 | melonDS | DS (`nds`) | **MainUI build: slots 0-8**; official: hotkeys F1 / F2 |
 | DraStic | DS (`nds`) | Hotkeys F1 / F2 |
 | SeedlessDS (open source, DraStic's core rebuilt from source) | DS (`nds`) | **MainUI build: slots 0-9**; official: through its own menu |
@@ -358,6 +359,7 @@ exposes:
 | [Joey64](https://github.com/JoeysRetroHandhelds/Joey64) (N64 made for handhelds; the N64 and 64DD default when installed) | N64, 64DD (`n64`, `n64dd`; 64DD disks need its IPL BIOS, set once in Joey64) | **MainUI build: slots 0-9** (Joey64's Slots 1-10; none in a netplay room, no loads in Hardcore); official: through its own pause menu (Back) |
 | Mupen64Plus AE / M64Plus FZ | N64 (`n64`) | **MainUI build (of AE): slots 0-9**; FZ / official AE: hotkeys F1 / F2 |
 | MAME4droid | arcade | **MainUI build: positions 0-9** (MAME's own save positions; some drivers can't save); official: through its own menu |
+| [Arqulation](https://github.com/Arqulation)'s arqNES, arqATR, arqGEN, arqSAT, arqSNES, arqPSX, arqN64, arqGBA (MainUI builds only, see below) | arqNES: `nes`, `fds`; arqATR: `atari2600`, `atari5200`, `atari7800`, `atarilynx`, `atari800`, `atarixegs`; arqGEN: `megadrive`, `segacd`, `sega32x`, `mastersystem`, `gamegear`, `sg-1000`; arqSAT: `saturn`; arqSNES: `snes`, `satellaview`, `sufami`, `sgb`; arqPSX: `psx`; arqN64: `n64`, `n64dd`; arqGBA: `gb`, `gbc`, `gba`, `megaduck` | **MainUI build: slots 0-9** (the app's own slots) |
 | Dolphin MMJR, Citra MMJ, Redream, Yaba Sanshiro 2 | | Through the emulator's own menu |
 | Eden, Kenji-NX | Switch (`switch`) | No save states |
 | PICO-8 ([pico8-android](https://github.com/Macs75/pico8-android): runs your own PICO-8 Raspberry Pi zip from lexaloffle.com) | PICO-8 (`pico-8/carts`, or ES-DE's `pico8`; `.p8`, `.p8.png`) | No save states (PICO-8 has none) |
@@ -365,7 +367,8 @@ exposes:
 ### MainUI builds (the MainUI State API)
 
 Dolphin, melonDS, Flycast, ARMSX2, ARMSX3, hakuX, PPSSPP, Azahar, Mupen64Plus AE, SeedlessDS,
-MAME4droid and Joey64 also come as **MainUI builds**:
+MAME4droid, Joey64, ARMSX1 and Arqulation's emulators (arqNES, arqATR, arqGEN, arqSAT, arqSNES, arqPSX,
+arqN64, arqGBA) also come as **MainUI builds**:
 [MainUI-Android](https://github.com/MainUI-Android)'s forks of them, "Dolphin (MainUI)" and so on,
 package `<official>.mainui`, installed beside the official app. They take MainUI's save / load
 commands directly (the **MainUI State API**, `tools/stateapi`), so for them:
@@ -394,6 +397,12 @@ Emulator updates keeps it up to date from there; their own in-app updaters are s
 Joey64's MainUI build gets box art from Joey64's own covers only: its ScreenScraper login is the
 official app's own and isn't in the fork's builds. MainUI starts it without Joey64's own *Continue on
 Play* question (*Pick where to start*), since MainUI resumes the game itself; the official app still asks.
+Arqulation's official apps take no game from another app, so MainUI starts those games only in their
+MainUI builds (through its `ArqLaunch`, with the game's path) and offers the MainUI build when only the
+official app is installed (`noLaunch` in `emulators.json`). Both builds keep their states and settings
+in shared storage (`.config/<app id>`, `.local/share/<app id>`), so they share them; the MainUI build
+needs All files access (it asks on its first start; MainUI gives it with root). Most of those forks have
+no stable release yet: MainUI installs their nightly until they do.
 
 How the forks are kept up to date: each is upstream plus a few patch commits. Every night at 00:00
 PST its CI merges upstream and builds a *nightly* (pre-release); when upstream publishes a release, CI
@@ -447,7 +456,8 @@ build: an id that extends a recipe's (`com.rfandango.haku_x.debug`, `org.vita3k.
 `com.armsx2.nightly`) or an app named exactly like the emulator, or like it plus a build word
 ("hakuX Debug", "ARMSX2 Nightly"; never "Dolphin Browser"). Those builds are launched with the recipe's
 activity classes (they keep their names) or their launcher activity, are never sorted into the
-Android games, and on start any emulator that had been sorted in there is taken out again.
+Android games, and on start any emulator that had been sorted in there is taken out again. A
+recipe's `noLaunch` packages (Arqulation's official apps) are recognised the same way but never launched.
 
 Emulators launched with `%ROMSAF%` (most of them: DuckStation, DraStic, Dolphin...) need to have been
 given access to your rom folder once in their own settings, exactly as with ES-DE. Android only lets
@@ -583,7 +593,8 @@ Apps > App Store > **Emulators** (also Settings > Emulators & cores > *Get emula
 and the prompt when a game's emulator is missing). For each emulator, in order:
 
 0. **MainUI build** (Dolphin, melonDS, Flycast, ARMSX2, ARMSX3, hakuX, PPSSPP, Azahar, Mupen64Plus AE,
-   SeedlessDS, MAME4droid, Joey64): *Install the MainUI build*, the
+   SeedlessDS, MAME4droid, Joey64, ARMSX1, arqNES, arqATR, arqGEN, arqSAT, arqSNES, arqPSX, arqN64,
+   arqGBA): *Install the MainUI build*, the
    latest release of MainUI-Android's fork (see *MainUI builds* above). The official sources follow.
 1. **F-Droid compatible repository**: if any enabled repository has the package (found by package
    name in the signed index; F-Droid itself has RetroArch, PPSSPP, Dolphin, Mupen64Plus AE, Lemuroid).
