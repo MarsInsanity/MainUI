@@ -208,14 +208,14 @@ object RetroArchCores {
      */
     val EXTRA_CORES = mapOf(
         "yabadabadoo" to "ProRapSuperstarOriginalMaster/Yabadabadoo",
-        "armgba" to "MagnominusGit/armGBA",
-        "armnes" to "MagnominusGit/armNES",
-        "armnes_arcade" to "MagnominusGit/armNES",
-        "armn64" to "MagnominusGit/armN64",
+        "arq_gba" to "Arqulation/arqGBA",
+        "arq_nes" to "Arqulation/arqNES",
+        "arq_nes_arcade" to "Arqulation/arqNES",
+        "arq_n64" to "Arqulation/arqN64",
     )
 
-    /** The ABIs .github/workflows/cores.yml builds each [EXTRA_CORES] core for (armN64 is 64-bit only). */
-    val EXTRA_ABIS: Map<String, Set<String>> = mapOf("armn64" to setOf("arm64-v8a", "x86_64"))
+    /** The ABIs .github/workflows/cores.yml builds each [EXTRA_CORES] core for (arqN64 is 64-bit only). */
+    val EXTRA_ABIS: Map<String, Set<String>> = mapOf("arq_n64" to setOf("arm64-v8a", "x86_64"))
         .withDefault { setOf("arm64-v8a", "armeabi-v7a", "x86_64") }
 
     /** ELF e_machine of each ABI's cores. */
